@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حكاية اسم</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg1:#f6eee1;--bg2:#e9d5cc;--ink:#4e1a27;--soft:#86606a;--glass:rgba(255,250,242,.55);--line:rgba(110,31,49,.22);--accent:#6e1f31;--on:#fbf3e6}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg1:#2a0d15;--bg2:#4a1a27;--ink:#f6ead9;--soft:#d3b9b1;--glass:rgba(255,240,225,.08);--line:rgba(246,234,217,.2);--accent:#f0dfc6;--on:#4a1a27}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;font-family:Tajawal,Tahoma,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2))}
+main{width:min(100%,430px);padding:40px 26px;border-radius:26px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(78,26,39,.14)}
+h1{font-family:'El Messiri',Tahoma,sans-serif;font-size:2.3rem;line-height:1.6}
+.sub,.count,.note{color:var(--soft);line-height:1.9}
+.count{font-size:.9rem;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.riddle,.sweet{font-family:'El Messiri',Tahoma,sans-serif;font-size:1.4rem;line-height:2.1;margin:10px 0}
+.note{min-height:1.9em;margin-top:10px}
+input,button{font:inherit;width:100%;border-radius:14px;padding:14px;margin-top:12px}
+input{background:var(--glass);border:1px solid var(--line);color:var(--ink);text-align:center;font-size:1.2rem}
+button{border:0;background:var(--accent);color:var(--on);font-weight:700;cursor:pointer}
+input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main.letter{background:#fbf3e6;color:#4e1a27;border-color:#e6d3bd}
+#letter{white-space:pre-wrap;line-height:2.3;font-size:1.15rem;min-height:7em;}
+.fade{animation:fade .9s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+</style>
+</head>
+<body>
+<main id="box">
+  <section id="quiz">
+    <h1>حكاية اسم</h1>
+    <p class="riddle">اسم أول ما يتقال<br>العتمة تمشي من سكات،<br>والقلب يصحى من تاني<br>كأن الحزن عمره ما فات.</p>
+    <form id="form">
+      <input id="answer" placeholder="اكتب الاسم هنا" autocomplete="off" aria-label="الإجابة">
+      <button>تأكيد</button>
+    </form>
+    <p class="note" id="note" aria-live="polite"></p>
+  </section>
+
+  <section id="final" class="fade" hidden>
+    <p id="letter"></p>
+  </section>
+</main>
+
+<script>
+// ✏️ اكتب رسالتك هنا بين العلامتين ` `  (تقدر تنزل سطر عادي)
+const MESSAGE = `يا شروق، عايز أقولك حاجة من قلبي، ويمكن الكلام مهما طال مش هيوصف اللي نفسي أوصلهولك.
+
+أنا عايزك تعرفي إنك مش لازم تكوني قوية طول الوقت، ومش لازم تضحكي وإنتِ من جواكي تعبانة، ولا تخبي زعلك عشان متقلقيش حد. من حقك تتعبي، ومن حقك تضعفي، ومن حقك تلاقي حد يسمعك ويحتويكي من غير ما يحكم عليكي أو يقلل من إحساسك.
+
+أنا نفسي أكون الشخص اللي لما الدنيا تضيق بيكي تلاقيه جنبك، اللي تحكيله من غير ما تفكري هيفهمك ولا لأ، واللي تطمني وإنتِ بتتكلمي معاه، واللي متخافيش تظهري قدامه على طبيعتك بكل حالاتك.
+
+نفسي أكون سند ليكي بعد ربنا، وأكون سبب في إنك تحسي إنك مش لوحدك، وإن فيه حد مهتم بيكي وبفرحتك وراحتك، حد يشجعك لما تيأسي، ويفكرك بقيمتك لما تنسيها، ويفرح لنجاحك كأنه نجاحه، ويدعيلك من قلبه في غيابك قبل وجودك.
+
+وعايزك تعرفي إنك مش محتاجة تثبتي لأي حد إنك قوية أو تستحملي فوق طاقتك. خدي وقتك، واهتمي بنفسك، وحققي أحلامك، وأنا نفسي أشوفك دايمًا ناجحة ومبسوطة ومتصالحة مع نفسك.
+
+وتقبلي أكون جنبك؟
+تقبلي أكون أمانك بعد ربنا، وسندك وقت تعبك، وونسِك وقت وحدتك، والإنسان اللي تلاقي عنده الحنية والاهتمام والاحتواء؟ مش بوعدك إن الدنيا هتبقى سهلة، لكن بوعدك إني لو ربنا كتبلي أكون في حياتك، هحاول بكل صدق إني أكون إضافة حلوة ليها، مش حمل عليها.
+
+وفيكي بيت شعر نفسي أهديهولك:
+
+"يا شروقُ، وإن تعثّرتِ الخطى يومًا
+فقلبي بالدعاءِ لكِ لا يملّ"
+
+"كوني كما أنتِ، فالنورُ فيكِ فطرةٌ
+ولا يليقُ بنورِ الشمسِ أن يذبلَ"
+
+ربنا يفرح قلبك يا شروق، ويبعد عنك كل وجع، ويكتبلك الخير في كل خطوة، ويجعل أيامك مليانة طمأنينة ورضا.
+
+وأخيرًا، مش عايزك تحسي إنك مطالبة تردي على الكلام ده بحاجة، أنا بس حبيت أقولك إن وجودك يستحق الحنية، وإن نفسي أكون من الناس اللي وجودها في حياتك يطمن قلبك.`;
+
+const $ = id => document.getElementById(id);
+// يشيل التشكيل والمسافات و"ال" من الإجابة
+const clean = t => t.replace(/[\u064B-\u065F\u0640\s.!؟?]/g, "").replace(/^ال/, "");
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (clean($("answer").value) !== "شروق"){
+    $("note").textContent = "قرّبت… فكّر في أجمل بداية لليوم.";
+    return;
+  }
+  $("quiz").hidden = true;
+  $("final").hidden = false;
+  $("box").classList.add("letter");
+  setTimeout(type, 900);
+});
+
+function type(){
+  const chars = Array.from(MESSAGE);
+  let i = 0;
+  (function next(){
+    $("letter").textContent += chars[i++] || "";
+    if (i < chars.length) setTimeout(next, /[.،!؟\n]/.test(chars[i-1]) ? 450 : 85);
+  })();
+}
+</script>
+</body>
+</html>
